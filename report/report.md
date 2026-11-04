@@ -123,7 +123,7 @@ I wrote the various models, the export script, and the in-browser scoring system
 
 ### Limits
 
-The main limitation is the age and size of the dataset. It comes from a dataset licensed under CC BY-SA 3.0 from before BoardGameGeek reportedly barred AI training on their data. User-item ratings are notoriously sparse, which is part of what makes good recommenders hard to build: in this dataset, only about 0.2% of user-game pairs have a rating. Since the data stops in 2021, when I demoed it to a few people, they searched for newer games and asked where they were. Additionally, it still overrepresents the short head of popularity. It does significantly better at recommending games outside the top 100 than a purely popularity based recommender, but, on average, about 7 of its top 10 come from the top 100. Lastly, with only 3 picks, it finds about 15% fewer of a user's liked games than with 10.
+The main limitation is the age and size of the dataset. It comes from a dataset licensed under CC BY-SA 3.0 from before BoardGameGeek reportedly barred AI training on their data. User-item ratings are notoriously sparse, which is part of what makes good recommenders hard to build: in this dataset, only about 0.2% of user-game pairs have a rating. Since the data stops in 2021, when I demoed it to a few people, they searched for newer games and asked where they were. Additionally, it still overrepresents the short head of popularity. It does significantly better at recommending games outside the top 100 than a purely popularity based recommender, but, on average, about 7 of its top 10 come from the top 100.
 
 ### Next
 
