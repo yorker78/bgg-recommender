@@ -19,9 +19,10 @@ A recommendation counts as a hit when it is a game the user went on to rate 8 or
 | + game descriptions and ratios | 0.920 | 0.409 | 0.226 | 73% | 1,321 |
 | + negatives drawn by popularity | 0.996 | 0.421 | 0.267 | 68% | 2,175 |
 | + a learned vector per game family | 1.032 | 0.435 | 0.308 | 65% | 2,832 |
-| **+ tuned (1,024 negatives, learning rate 0.003)** | **1.088** | **0.441** | 0.303 | 71% | 2,093 |
+| + tuned (1,024 negatives, learning rate 0.003) | 1.088 | 0.441 | 0.303 | 71% | 2,093 |
+| **+ a wider user tower, trained for longer** | **1.136** | **0.455** | **0.349** | **67%** | **3,256** |
 
-The final model finds about 1.7 times as many liked games as recommending the most popular ones, and a third of a hit per user comes from outside the 100 best-known games, where popularity can never score. Tuning bought accuracy at some cost in variety.
+The final model finds about 1.8 times as many liked games as recommending the most popular ones, and a third of a hit per user comes from outside the 100 best-known games, where popularity can never score. Tuning bought accuracy at some cost in variety, and the longer training won the variety back.
 
 ### Predicting ratings
 
@@ -56,7 +57,7 @@ python -m venv .venv
 # the final recommender, then its scores on every held-out user
 .venv/bin/python -m bgg.train --name final --model two-tower --objective ranking --cosine \
     --use-descriptions --use-ratios --use-family --negative-popularity 0.25 \
-    --negatives 1024 --lr 0.003 --epochs 100 --patience 8
+    --negatives 1024 --lr 0.003 --hidden-sizes 128 --weight-decay 0.0001 --epochs 200 --patience 25
 .venv/bin/python -m bgg.retrieval popularity final --max-users 1000000
 
 # the best rating model
@@ -86,7 +87,7 @@ Training appends each run's settings and scores to `results.jsonl` and saves its
 ## Known limitations
 
 - **The data ends in 2021.** Newer games are missing, which the first people to try the demo noticed straight away.
-- **It still leans on popular games.** About 71% of its recommendations are among the 100 best-known games, though they are no longer all of them.
+- **It still leans on popular games.** About 67% of its recommendations are among the 100 best-known games, though they are no longer all of them.
 - **It is weaker with few games to go on.** It was tested on users with many ratings; a visitor who picks three or five games gets a less personal list.
 - **It only learns from ratings.** It has no signal for a game someone owns but never rated, or one they would like to try.
 
