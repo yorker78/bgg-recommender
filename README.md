@@ -95,6 +95,7 @@ Training appends each run's settings and scores to `results.jsonl` and saves its
 
 - The same architecture on other kinds of ratings, such as books or movies. Each dataset needs its own features, but the central table of users, items, and ratings stays the same.
 - Signals beyond ratings, such as wishlists, better inference of what a user dislikes, and "played it but never rated it".
+- Grokking, a model generalizing long after it memorizes its training data, which has been shown on synthetic matrix completion but not, as far as I could find, on real ratings. It would most likely help where data is thin, such as a visitor with only a few picks.
 
 ## LLM use
 
