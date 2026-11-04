@@ -2,7 +2,7 @@
 
 This is a Board Game Recommendation System using a two-tower deep learning architecture to form the recommendations. I had previously attempted making a simpler MLP based Recommendation System for my graduate study on this topic, but during the course I sidetracked myself chasing down a memory leak in polars and ran out of time.
 
-It has two models, both in PyTorch: one that predicts the rating a user would give a game, and a two-tower model that recommends games, which is the one behind the demo. **[Try the demo](https://www.billyyork.com/bgg-recommender/)**: pick a few games you like and it recommends others, running entirely in your browser. More context is on my portfolio at [billyyork.com](https://www.billyyork.com).
+It has two models, both in PyTorch: one that predicts the rating a user would give a game, and a two-tower model that recommends games, which is the one behind the demo. **[Try the demo](https://www.billyyork.com/bgg-recommender/)**: pick a few games you like and it recommends others, running entirely in your browser. The [report](report/report.md) walks through how it was built and what did and did not work, and more context is on my portfolio at [billyyork.com](https://www.billyyork.com).
 
 ## Results
 
@@ -98,7 +98,7 @@ Training appends each run's settings and scores to `results.jsonl` and saves its
 
 ## LLM use
 
-I wrote the various models, the export script, and the in-browser scoring system. Claude built the training and evaluation systems around them. We both contributed to feature engineering efforts. I felt this was fine as I have written training loops, scorers, experimentation setups, and other deep learning support systems in a few of my classes, but I wanted to focus on the model itself and the decisions which go into its architecture. Claude and I collaborated and brainstormed about the choices, with it providing a few ideas that worked, a few that didn't, as well as helping with debugging dimensionality mismatches along the way. As the architecture became more complex, I leaned on Claude more for help with designs unfamiliar to me. Claude also wrote the tests and the demo page, and prototyped ideas in a separate sandbox before I built the ones worth building.
+I wrote the various models, the export script, and the in-browser scoring system. Claude built the training and evaluation systems around them. We both contributed to feature engineering efforts. I felt this was fine as I have written training loops, scorers, experimentation setups, and other deep learning support systems in a few of my classes, but I wanted to focus on the model itself and the decisions which go into its architecture. Claude and I collaborated and brainstormed about the choices, with it providing a few ideas that worked, a few that didn't, as well as helping with debugging dimensionality mismatches along the way. As the architecture became more complex, I leaned on Claude more for help with designs unfamiliar to me. Claude also wrote the tests and the demo page, and prototyped ideas in a separate sandbox before I built the ones worth building. I wrote the [report](report/report.md), and Claude reviewed and edited it for accuracy.
 
 ## Data and licensing
 
